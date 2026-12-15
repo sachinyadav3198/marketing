@@ -1,0 +1,7 @@
+<?php
+require 'config.php';$err='';$key='admin:'.($_SERVER['REMOTE_ADDR']??'unknown');
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();if(login_is_locked($key))$err='Too many failed attempts. Wait 15 minutes.';
+else{$s=$pdo->prepare('SELECT id,username,password_hash FROM admins WHERE username=? LIMIT 1');$s->execute([trim((string)($_POST['username']??''))]);$a=$s->fetch();
+if($a&&password_verify((string)($_POST['password']??''),$a['password_hash'])){session_regenerate_id(true);$_SESSION['is_admin']=true;$_SESSION['admin_id']=(int)$a['id'];clear_login_failures($key);header('Location:admin.php');exit;}
+record_login_failure($key);$err='Incorrect username or password.';}}
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Admin login</title></head><body class="login"><section class="card"><a class="logo" href="index.php">WOOD<span>&</span>HOME</a><small>STORE MANAGEMENT</small><h1>Welcome back.</h1><?php if($err):?><p class="error"><?=e($err)?></p><?php endif;?><form class="form" method="post"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="btn">Submit</button></form><p><a href="index.php">← Back to shop</a></p></section></body></html>
