@@ -1,0 +1,1 @@
+<?php require 'config.php';unset($_SESSION['vendor_id'],$_SESSION['vendor_name']);session_regenerate_id(true);header('Location:vendor-login.php');exit;?>
