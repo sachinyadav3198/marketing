@@ -1,1 +1,1 @@
-window.WH_CONFIG={url:"https://kzmmhxmbontwksooaunn.supabase.co",key:"sb_publishable_AvDmADAbG1TeSeCCQihro_QR9nNf2"};
+window.WH_CONFIG={url:"https://kzmmhxmbontwksooaunn.supabase.co",key:"sb_publishable_AvDmADAbG1TeSeCCQihroQ_RxJ-nfN2"};
