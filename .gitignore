@@ -1,0 +1,10 @@
+/data/*.sqlite
+/data/*.sqlite-*
+/uploads/*
+!/uploads/.htaccess
+!/data/.htaccess
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
