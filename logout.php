@@ -1,0 +1,1 @@
+<?php require 'config.php';unset($_SESSION['is_admin'],$_SESSION['admin_id']);session_regenerate_id(true);header('Location:admin-login.php');exit;?>
