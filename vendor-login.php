@@ -1,0 +1,7 @@
+<?php
+require 'config.php';$err='';$key='vendor:'.($_SERVER['REMOTE_ADDR']??'unknown');
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();if(login_is_locked($key))$err='Too many failed attempts. Wait 15 minutes.';
+else{$s=$pdo->prepare('SELECT * FROM vendors WHERE username=? LIMIT 1');$s->execute([trim((string)($_POST['username']??''))]);$v=$s->fetch();
+if($v&&password_verify((string)($_POST['password']??''),$v['password_hash'])){session_regenerate_id(true);$_SESSION['vendor_id']=(int)$v['id'];$_SESSION['vendor_name']=$v['shop_name'];clear_login_failures($key);header('Location:vendor-dashboard.php');exit;}
+record_login_failure($key);$err='Incorrect username or password.';}}
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Vendor login</title></head><body class="login"><section class="card"><a class="logo" href="index.php">WOOD<span>&</span>HOME</a><small>VENDOR PORTAL</small><h1>Welcome back.</h1><?php if($err):?><p class="error"><?=e($err)?></p><?php endif;?><form class="form" method="post"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><label>Username<input name="username" required maxlength="30" autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="btn">Log in</button></form><p>New vendor? <a href="vendor-register.php">Create account</a></p><p><a href="index.php">← Back to shop</a></p></section></body></html>
