@@ -1,0 +1,7 @@
+<?php
+require 'config.php';if($_SERVER['REQUEST_METHOD']!=='POST'){header('Location:index.php');exit;}verify_csrf();
+$n=trim((string)($_POST['customer_name']??''));$em=trim((string)($_POST['email']??''));$ph=trim((string)($_POST['phone']??''));$m=trim((string)($_POST['message']??''));$id=(int)($_POST['product_id']??0);
+if(!$n||strlen($n)>120||!filter_var($em,FILTER_VALIDATE_EMAIL)||strlen($em)>190||!$ph||strlen($ph)>30||!$m||strlen($m)>2000){http_response_code(422);exit('Please enter valid details.');}
+$s=$pdo->prepare('SELECT id,vendor_id FROM products WHERE id=?');$s->execute([$id]);$p=$s->fetch();if(!$p){http_response_code(404);exit('Product not found.');}
+$s=$pdo->prepare('INSERT INTO inquiries(product_id,vendor_id,customer_name,email,phone,message) VALUES(?,?,?,?,?,?)');$s->execute([$id,$p['vendor_id'],$n,$em,$ph,$m]);
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Inquiry sent</title></head><body><main class="success"><h1>Inquiry sent!</h1><p>Your message has been sent to the furniture vendor.</p><a class="btn" href="index.php">Return to shop</a></main></body></html>
