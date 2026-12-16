@@ -10,3 +10,31 @@
 
 /* Welcome message, device photo picker and stock alerts */
 .portal-heading .eyebrow{color:#a7792e}.product-admin-form input[type=file]{padding:11px;background:#fff;border:1px dashed #b99a65;border-radius:8px;cursor:pointer}.form-help{font-size:10px;font-weight:400;color:var(--muted);line-height:1.5}.stock-alert-link{align-self:flex-start;border:1px solid #f1d9a6;background:#fff4d9;color:#68470e;padding:8px 10px;font-size:10px;font-weight:700;cursor:pointer}.stock-alert-link:hover{background:#f8e8bf}.stock-status{display:inline-block;padding:6px 8px;border-radius:20px;font-size:9px;font-weight:700;white-space:nowrap}.stock-empty{background:#f8e2df;color:#a33d32}.stock-low{background:#fff0cf;color:#875b0c}.stock-good{background:#e4f1e8;color:#28653e}.stock-row[hidden]{display:none}#stockSection{scroll-margin-top:20px}
+
+/* Accessibility: larger, easier-to-read typography across shop, account and admin */
+body{font-size:16px}
+.demo-bar{font-size:11px;letter-spacing:1.2px}
+nav,.cart-trigger{font-size:14px}
+.wordmark{font-size:26px}.brand-name{font-size:21px}.wordmark small{font-size:10px}
+.eyebrow{font-size:11px;letter-spacing:1.6px}
+.hero-lede{font-size:17px;line-height:1.8}.hero-note{font-size:12px}
+.button{font-size:14px;padding:16px 22px}.text-link{font-size:13px}
+.trust-row b{font-size:18px}.trust-row span{font-size:12px}
+.section-heading>p,.maker-copy p:not(.eyebrow),.about-columns{font-size:15px;line-height:1.8}
+.collection-tile span,.product-tag,.maker-card-image span{font-size:10px}
+.filters .filter{font-size:13px;padding:11px 16px}.search-box input{font-size:13px}
+.product-maker{font-size:11px}.product-info h3{font-size:21px}.product-meta{font-size:12px}.product-meta b{font-size:13px}
+.maker-card-body h3{font-size:25px}.maker-card-body>p:not(.eyebrow){font-size:14px}.maker-link{font-size:12px}
+.footer-contact{font-size:13px}.footer-contact b{font-size:11px}.site-footer>div{font-size:12px}.site-footer>small{font-size:11px}
+.cart-line h4{font-size:18px}.cart-line p,.remove-item{font-size:12px}.qty-controls button{width:28px;height:28px}.subtotal{font-size:14px}.cart-foot>p{font-size:11px}
+.modal-product p,.demo-checkout p{font-size:14px;line-height:1.8}.modal-price{font-size:18px}
+.portal-nav a{font-size:13px}.portal-heading>p:last-child{font-size:15px;line-height:1.8}
+.portal-panel h2,.portal-section-head h2{font-size:32px}.muted{font-size:14px}
+.auth-panel label,.checkout-panel label{font-size:14px}.auth-panel input,.checkout-panel input,.checkout-panel textarea,.stock-input{font-size:15px;padding:14px}
+.portal-message,.text-button{font-size:13px}.checkout-lines>div{font-size:13px}.checkout-total{font-size:16px}
+.order-number{font-size:14px}.order-card small{font-size:11px}.order-items>div{font-size:12px}.order-card-foot{font-size:12px}.order-card-foot b{font-size:15px}.status-pill{font-size:11px}.status-track span{font-size:10px}
+.stat-card span{font-size:13px}.stat-card b{font-size:30px}.stat-card small{font-size:11px}
+.admin-table th{font-size:11px;padding:14px}.admin-table td{font-size:13px;padding:15px 12px}.admin-table td small{font-size:11px}.admin-table td b{font-size:13px}.status-select{font-size:13px;padding:9px}.stock-input{max-width:120px}.small-action{font-size:12px;padding:10px 14px}
+.product-admin-form label{font-size:15px}.product-admin-form input:not([type=checkbox]),.product-admin-form textarea{font-size:15px;padding:14px}.form-help{font-size:12px}.stock-alert-link{font-size:12px;padding:10px 12px}.stock-status{font-size:11px;padding:7px 10px}
+@media(max-width:700px){.demo-bar{font-size:10px}.hero-lede{font-size:16px}.trust-row b{font-size:17px}.trust-row span{font-size:12px}.product-info h3{font-size:19px}.product-meta{font-size:11px}.product-meta b{font-size:12px}.portal-nav a{font-size:12px}.portal-heading>p:last-child{font-size:14px}.admin-table td{font-size:12px}}
+@media(max-width:520px){.portal-heading h1{font-size:46px}.portal-panel h2,.portal-section-head h2{font-size:28px}.stat-card span{font-size:12px}.stat-card b{font-size:24px}.stat-card small{font-size:10px}.auth-panel label,.checkout-panel label{font-size:13px}}
