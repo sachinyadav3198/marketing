@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /account.html
+Disallow: /admin.html
+Disallow: /password-reset.html
+
+Sitemap: https://mkfurniture.com.np/sitemap.xml
