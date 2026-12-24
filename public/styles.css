@@ -63,3 +63,10 @@ nav,.cart-trigger{font-size:14px}
 .company-facts b{font-size:14px;line-height:1.6;color:#fff}
 .company-facts a{color:#f1d28f}
 @media(max-width:760px){.company-details-inner{grid-template-columns:1fr;gap:28px}.company-details{padding:55px 22px}.brand-logo{width:46px;height:46px}}
+
+/* Google Maps background for company location section */
+.company-details{position:relative;isolation:isolate;overflow:hidden;background:#171719}
+.company-details::before{content:"";position:absolute;z-index:-2;inset:0;background:url("https://maps.googleapis.com/maps/api/staticmap?center=Tokha,Kathmandu,Nepal&zoom=13&size=1600x900&scale=2&maptype=roadmap") center/cover no-repeat;opacity:.48}
+.company-details::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(15,15,17,.94),rgba(15,15,17,.78))}
+.company-details-inner{position:relative}
+@media(max-width:760px){.company-details::after{background:rgba(15,15,17,.84)}}
